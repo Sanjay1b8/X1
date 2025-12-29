@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-number">
+                            <%= stats.totalUsers %>
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Assets</h3>
+                        <p class="stat-number">
+                            <%= stats.totalAssets %>
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Downloads</h3>
+                        <p class="stat-number">
+                            <%= stats.totalDownloads %>
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Subscriptions</h3>
+                        <p class="stat-number">
+                            <%= stats.activeSubscriptions %>
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Today's Downloads</h3>
+                        <p class="stat-number">
+                            <%= stats.todayDownloads %>
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>This Month</h3>
+                        <p class="stat-number">
+                            <%= stats.monthDownloads %>
+                        </p>
+                    </div>
+                    <div class="stat-card highlighted">
+                        <h3>Pending Donations</h3>
+                        <p class="stat-number">
+                            <%= stats.pendingDonations %>
+                        </p>
+                        <% if (stats.pendingDonations> 0) { %>
+                            <a href="/admin/donations" class="btn btn-small">Review</a>
+                            <% } %>
+                    </div>
+                </div>
+
+                <div class="admin-menu">
+                    <h2>Quick Access</h2>
+                    <div class="menu-grid">
+                        <a href="/admin/users" class="menu-item">
+                            <h3>User Management</h3>
+                            <p>Manage users and subscriptions</p>
+                        </a>
+                        <a href="/admin/assets" class="menu-item">
+                            <h3>Asset Management</h3>
+                            <p>Create, edit, and delete assets</p>
+                        </a>
+                        <a href="/admin/donations" class="menu-item">
+                            <h3>Donation Requests</h3>
+                            <p>Review and approve subscriptions</p>
+                        </a>
+                        <a href="/admin/settings" class="menu-item">
+                            <h3>Settings</h3>
+                            <p>Configure site settings</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Downloads</h2>
+                    <% if (recentDownloads.length===0) { %>
+                        <p>No recent downloads</p>
+                        <% } else { %>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Asset</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% recentDownloads.forEach(download=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= download.User ? download.User.username : 'Unknown' %>
+                                            </td>
+                                            <td>
+                                                <%= download.Asset ? download.Asset.title : 'Unknown' %>
+                                            </td>
+                                            <td>
+                                                <%= new Date(download.downloadDate).toLocaleString() %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                            <% } %>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>

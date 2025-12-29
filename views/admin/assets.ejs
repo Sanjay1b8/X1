@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>Asset Management</h1>
+
+                <button class="btn btn-primary" onclick="showCreateAsset()">Create New Asset</button>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% assets.forEach(asset=> { %>
+                                <tr>
+                                    <td>
+                                        <%= asset.id %>
+                                    </td>
+                                    <td>
+                                        <%= asset.title %>
+                                    </td>
+                                    <td>
+                                        <%= asset.Category ? asset.Category.name : 'N/A' %>
+                                    </td>
+                                    <td><span class="badge <%= asset.type %>">
+                                            <%= asset.type %>
+                                        </span></td>
+                                    <td>
+                                        <%= new Date(asset.createdAt).toLocaleDateString() %>
+                                    </td>
+                                    <td>
+                                        <a href="/asset/<%= asset.id %>" class="btn btn-small" target="_blank">View</a>
+                                        <button class="btn btn-small"
+                                            onclick='editAsset(<%= JSON.stringify(asset) %>)'>Edit</button>
+                                        <button class="btn btn-small btn-danger"
+                                            onclick="deleteAsset(<%= asset.id %>, '<%= asset.title %>')">Delete</button>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Create/Edit Asset Modal -->
+            <div id="assetModal" class="modal">
+                <div class="modal-content modal-large">
+                    <h2 id="assetModalTitle">Create Asset</h2>
+                    <form id="assetForm">
+                        <input type="hidden" id="assetId">
+
+                        <div class="form-group">
+                            <label>Title*</label>
+                            <input type="text" id="assetTitle" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="assetDescription" class="form-control" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category*</label>
+                                <select id="assetCategory" class="form-control" required>
+                                    <% categories.forEach(cat=> { %>
+                                        <option value="<%= cat.id %>">
+                                            <%= cat.name %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Type*</label>
+                                <select id="assetType" class="form-control" required>
+                                    <option value="free">Free</option>
+                                    <option value="paid">Paid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Google Drive Link*</label>
+                            <input type="url" id="assetDownloadLink" class="form-control" required
+                                placeholder="https://drive.google.com/...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Thumbnail URL</label>
+                            <input type="url" id="assetThumbnail" class="form-control" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Technical Details</label>
+                            <textarea id="assetTechnicalDetails" class="form-control" rows="3"
+                                placeholder="Poly Count: 10K&#10;Textures: 4K PBR&#10;Formats: FBX, OBJ"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Supported Platforms (comma separated)</label>
+                            <input type="text" id="assetPlatforms" class="form-control"
+                                placeholder="Windows, Mac, Linux">
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Asset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/admin.js"></script>
+</body>
+
+</html>

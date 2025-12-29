@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download History | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>Download History</h1>
+
+                <% if (downloads.length===0) { %>
+                    <div class="empty-state">
+                        <p>No downloads yet. <a href="/">Browse assets</a> to get started!</p>
+                    </div>
+                    <% } else { %>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Category</th>
+                                        <th>Type</th>
+                                        <th>Downloaded</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% downloads.forEach(download=> { %>
+                                        <tr>
+                                            <td><a href="/asset/<%= download.Asset.id %>">
+                                                    <%= download.Asset.title %>
+                                                </a></td>
+                                            <td>
+                                                <%= download.Asset.Category ? download.Asset.Category.name : 'N/A' %>
+                                            </td>
+                                            <td><span class="badge <%= download.Asset.type %>">
+                                                    <%= download.Asset.type %>
+                                                </span></td>
+                                            <td>
+                                                <%= new Date(download.downloadDate).toLocaleString() %>
+                                            </td>
+                                            <td>
+                                                <a href="<%= download.Asset.downloadLink %>" target="_blank"
+                                                    class="btn btn-small">Re-download</a>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } %>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>

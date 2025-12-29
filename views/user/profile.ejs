@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>My Profile</h1>
+
+                <% if (success) { %>
+                    <div class="alert alert-success">Profile updated successfully!</div>
+                    <% } %>
+
+                        <% if (error) { %>
+                            <div class="alert alert-error">
+                                <%= error %>
+                            </div>
+                            <% } %>
+
+                                <div class="profile-card">
+                                    <h2>Profile Information</h2>
+                                    <div class="profile-info">
+                                        <p><strong>Username:</strong>
+                                            <%= user.username %>
+                                        </p>
+                                        <p><strong>Email:</strong>
+                                            <%= user.email %>
+                                        </p>
+                                        <p><strong>Account Created:</strong>
+                                            <%= new Date(user.createdAt).toLocaleDateString() %>
+                                        </p>
+                                        <p><strong>Role:</strong>
+                                            <%= user.role %>
+                                        </p>
+                                    </div>
+
+                                    <div class="profile-note">
+                                        <p>To change your profile information, please contact an administrator.</p>
+                                    </div>
+                                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Requests | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>Donation Requests</h1>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Requested Tier</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% donations.forEach(donation=> { %>
+                                <tr>
+                                    <td>
+                                        <%= donation.id %>
+                                    </td>
+                                    <td>
+                                        <%= donation.User ? donation.User.username : 'Unknown' %>
+                                    </td>
+                                    <td>
+                                        <%= donation.User ? donation.User.email : 'N/A' %>
+                                    </td>
+                                    <td><span class="badge <%= donation.requestedTier %>">
+                                            <%= donation.requestedTier %>
+                                        </span></td>
+                                    <td><span class="status-badge <%= donation.status %>">
+                                            <%= donation.status %>
+                                        </span></td>
+                                    <td>
+                                        <%= new Date(donation.createdAt).toLocaleString() %>
+                                    </td>
+                                    <td>
+                                        <% if (donation.status==='pending' ) { %>
+                                            <button class="btn btn-small btn-success"
+                                                onclick="approveDonation(<%= donation.id %>, '<%= donation.requestedTier %>')">Approve</button>
+                                            <button class="btn btn-small btn-danger"
+                                                onclick="denyDonation(<%= donation.id %>)">Deny</button>
+                                            <% } else { %>
+                                                <span class="text-muted">
+                                                    <%= donation.status %>
+                                                </span>
+                                                <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <% if (donations.filter(d=> d.status === 'pending').length === 0) { %>
+                    <div class="empty-state">
+                        <p>No pending donation requests</p>
+                    </div>
+                    <% } %>
+            </div>
+
+            <!-- Approve Donation Modal -->
+            <div id="approveDonationModal" class="modal">
+                <div class="modal-content">
+                    <h2>Approve Donation</h2>
+                    <form id="approveDonationForm">
+                        <input type="hidden" id="approveDonationId">
+                        <input type="hidden" id="approveTier">
+
+                        <div class="form-group">
+                            <label>Duration (days)</label>
+                            <input type="number" id="approveDuration" class="form-control" value="30" min="1">
+                            <small>Default: Starter = 5 days, Premium = 30 days</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Admin Notes</label>
+                            <textarea id="approveNotes" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                            <button type="submit" class="btn btn-success">Approve & Grant Subscription</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/admin.js"></script>
+</body>
+
+</html>

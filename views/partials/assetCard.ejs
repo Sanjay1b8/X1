@@ -1,0 +1,17 @@
+<div class="asset-card" data-asset-id="<%= asset.id %>">
+    <div class="asset-thumbnail">
+        <img src="<%= asset.thumbnailUrl || 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=No+Image' %>"
+            alt="<%= asset.title %>">
+        <span class="asset-type-badge <%= asset.type %>">
+            <%= asset.type %>
+        </span>
+    </div>
+    <div class="asset-info">
+        <h3><a href="/asset/<%= asset.id %>">
+                <%= asset.title %>
+            </a></h3>
+        <p class="asset-category">
+            <%= asset.Category ? asset.Category.name : 'Uncategorized' %>
+        </p>
+    </div>
+</div>

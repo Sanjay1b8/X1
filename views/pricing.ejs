@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main>
+            <div class="container">
+                <section class="pricing-hero">
+                    <h1>Choose Your Plan</h1>
+                    <p>Access premium assets with our flexible subscription plans</p>
+                </section>
+
+                <div class="pricing-grid">
+                    <!-- Free Plan -->
+                    <div class="pricing-card">
+                        <h2>Free</h2>
+                        <div class="price">$0</div>
+                        <ul class="features">
+                            <li>✓ <%= settings.freeDailyLimit || 3 %> free assets per day</li>
+                            <li>✗ No paid assets</li>
+                            <li>✓ Basic support</li>
+                        </ul>
+                        <% if (isAuthenticated && user.Subscription && user.Subscription.tier==='free' ) { %>
+                            <button class="btn btn-disabled" disabled>Current Plan</button>
+                            <% } else if (isAuthenticated) { %>
+                                <button class="btn btn-outline" disabled>Downgrade to Free</button>
+                                <% } else { %>
+                                    <a href="/register" class="btn btn-outline">Get Started</a>
+                                    <% } %>
+                    </div>
+
+                    <!-- Starter Plan -->
+                    <div class="pricing-card featured">
+                        <h2>Starter</h2>
+                        <div class="price">$<%= settings.starterPrice || 5 %>
+                        </div>
+                        <div class="duration">
+                            <%= settings.starterDuration || 5 %> days
+                        </div>
+                        <ul class="features">
+                            <li>✓ <%= settings.starterDailyLimit || 5 %> downloads per day</li>
+                            <li>✓ Access to paid assets</li>
+                            <li>✓ Priority support</li>
+                        </ul>
+                        <% if (isAuthenticated && user.Subscription && user.Subscription.tier==='starter' ) { %>
+                            <button class="btn btn-disabled" disabled>Current Plan</button>
+                            <% } else if (isAuthenticated) { %>
+                                <button class="btn btn-primary" onclick="requestDonation('starter')">Request
+                                    Subscription</button>
+                                <% } else { %>
+                                    <a href="/register" class="btn btn-primary">Get Started</a>
+                                    <% } %>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="pricing-card">
+                        <h2>Premium</h2>
+                        <div class="price">$<%= settings.premiumPrice || 10 %>
+                        </div>
+                        <div class="duration">
+                            <%= settings.premiumDuration || 30 %> days
+                        </div>
+                        <ul class="features">
+                            <li>✓ <%= settings.premiumDailyLimit || 5 %> downloads per day</li>
+                            <li>✓ Access to paid assets</li>
+                            <li>✓ Premium support</li>
+                            <li>✓ Best value!</li>
+                        </ul>
+                        <% if (isAuthenticated && user.Subscription && user.Subscription.tier==='premium' ) { %>
+                            <button class="btn btn-disabled" disabled>Current Plan</button>
+                            <% } else if (isAuthenticated) { %>
+                                <button class="btn btn-primary" onclick="requestDonation('premium')">Request
+                                    Subscription</button>
+                                <% } else { %>
+                                    <a href="/register" class="btn btn-primary">Get Started</a>
+                                    <% } %>
+                    </div>
+                </div>
+
+                <section class="donation-info">
+                    <h2>How to Subscribe</h2>
+                    <p>We operate on a donation-based model. To subscribe:</p>
+                    <ol>
+                        <li>Click "Request Subscription" on your preferred plan</li>
+                        <li>Donate via our donation link: <a href="<%= settings.donationLink || '#' %>" target="_blank"
+                                class="donation-link">
+                                <%= settings.donationLink || 'Contact Admin' %>
+                            </a></li>
+                        <li>Submit your donation request with proof (optional)</li>
+                        <li>An admin will review and activate your subscription</li>
+                    </ol>
+                </section>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
+
+            <script>
+                function requestDonation(tier) {
+                    if (!confirm(`Request ${tier} subscription? You'll need to donate and wait for admin approval.`)) {
+                        return;
+                    }
+
+                    fetch('/api/donation-request', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ tier })
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert(data.message);
+                                window.location.reload();
+                            } else {
+                                alert(data.message);
+                            }
+                        })
+                        .catch(err => {
+                            alert('Error submitting request');
+                            console.error(err);
+                        });
+                }
+            </script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>User Management</h1>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Subscription</th>
+                                <th>Expires</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% users.forEach(user=> { %>
+                                <tr>
+                                    <td>
+                                        <%= user.id %>
+                                    </td>
+                                    <td>
+                                        <%= user.username %>
+                                    </td>
+                                    <td>
+                                        <%= user.email %>
+                                    </td>
+                                    <td><span class="badge <%= user.Subscription ? user.Subscription.tier : 'free' %>">
+                                            <%= user.Subscription ? user.Subscription.tier : 'N/A' %>
+                                        </span></td>
+                                    <td>
+                                        <%= user.Subscription && user.Subscription.endDate ? new
+                                            Date(user.Subscription.endDate).toLocaleDateString() : 'N/A' %>
+                                    </td>
+                                    <td>
+                                        <%= user.role %>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                            onclick="editSubscription(<%= user.id %>, '<%= user.Subscription ? user.Subscription.tier : 'free' %>')">Edit
+                                            Sub</button>
+                                        <button class="btn btn-small btn-danger"
+                                            onclick="deleteUser(<%= user.id %>, '<%= user.username %>')">Delete</button>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Edit Subscription Modal -->
+            <div id="editSubModal" class="modal">
+                <div class="modal-content">
+                    <h2>Edit Subscription</h2>
+                    <form id="editSubForm">
+                        <input type="hidden" id="editUserId">
+                        <div class="form-group">
+                            <label>Tier</label>
+                            <select id="editTier" class="form-control">
+                                <option value="free">Free</option>
+                                <option value="starter">Starter</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (days)</label>
+                            <input type="number" id="editDuration" class="form-control" value="30">
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/admin.js"></script>
+</body>
+
+</html>

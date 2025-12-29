@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>Admin Settings</h1>
+
+                <div id="settingsMessage"></div>
+
+                <form id="settingsForm">
+                    <div class="settings-section">
+                        <h2>Site & Branding</h2>
+                        <div class="form-group">
+                            <label>Website Name</label>
+                            <input type="text" name="siteName" class="form-control"
+                                value="<%= settings.siteName || 'Asset Freak' %>">
+                        </div>
+                        <div class="form-group">
+                            <label>Donation Link</label>
+                            <input type="url" name="donationLink" class="form-control"
+                                value="<%= settings.donationLink || '' %>" placeholder="https://buymeacoffee.com/...">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Download Limits</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Free Daily Limit</label>
+                                <input type="number" name="freeDailyLimit" class="form-control"
+                                    value="<%= settings.freeDailyLimit || 3 %>" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Starter Daily Limit</label>
+                                <input type="number" name="starterDailyLimit" class="form-control"
+                                    value="<%= settings.starterDailyLimit || 5 %>" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Premium Daily Limit</label>
+                                <input type="number" name="premiumDailyLimit" class="form-control"
+                                    value="<%= settings.premiumDailyLimit || 5 %>" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Subscription Pricing</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Starter Price ($)</label>
+                                <input type="number" name="starterPrice" class="form-control"
+                                    value="<%= settings.starterPrice || 5 %>" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Premium Price ($)</label>
+                                <input type="number" name="premiumPrice" class="form-control"
+                                    value="<%= settings.premiumPrice || 10 %>" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Starter Duration (days)</label>
+                                <input type="number" name="starterDuration" class="form-control"
+                                    value="<%= settings.starterDuration || 5 %>" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Premium Duration (days)</label>
+                                <input type="number" name="premiumDuration" class="form-control"
+                                    value="<%= settings.premiumDuration || 30 %>" min="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Feature Toggles</h2>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="enableRegistration" <%=settings.enableRegistration==='true'
+                                    ? 'checked' : '' %>>
+                                Enable User Registration
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="maintenanceMode" <%=settings.maintenanceMode==='true'
+                                    ? 'checked' : '' %>>
+                                Maintenance Mode
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/admin.js"></script>
+</body>
+
+</html>

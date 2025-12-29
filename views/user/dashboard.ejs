@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="container">
+                <h1>My Dashboard</h1>
+
+                <div class="dashboard-grid">
+                    <!-- Subscription Status -->
+                    <div class="dashboard-card">
+                        <h2>Subscription Status</h2>
+                        <div class="subscription-info">
+                            <div class="tier-badge <%= subscription.tier %>">
+                                <%= subscription.tier.toUpperCase() %>
+                            </div>
+                            <% if (subscription.tier !=='free' ) { %>
+                                <p><strong>Days Remaining:</strong>
+                                    <%= daysRemaining %>
+                                </p>
+                                <p><strong>Expires:</strong>
+                                    <%= subscription.endDate ? new Date(subscription.endDate).toLocaleDateString()
+                                        : 'N/A' %>
+                                </p>
+                                <% } %>
+                                    <p><strong>Daily Limit:</strong>
+                                        <%= subscription.dailyLimit %> downloads
+                                    </p>
+                        </div>
+                        <a href="/pricing" class="btn btn-outline">View Plans</a>
+                    </div>
+
+                    <!-- Download Stats -->
+                    <div class="dashboard-card">
+                        <h2>Download Stats</h2>
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <div class="stat-value">
+                                    <%= todayDownloads %>
+                                </div>
+                                <div class="stat-label">Today</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">
+                                    <%= subscription.dailyLimit - todayDownloads %>
+                                </div>
+                                <div class="stat-label">Remaining</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">
+                                    <%= totalDownloads %>
+                                </div>
+                                <div class="stat-label">Total</div>
+                            </div>
+                        </div>
+                        <a href="/user/downloads" class="btn btn-outline">View History</a>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card">
+                        <h2>Quick Actions</h2>
+                        <div class="actions">
+                            <a href="/" class="btn btn-primary btn-block">Browse Assets</a>
+                            <a href="/user/profile" class="btn btn-outline btn-block">Edit Profile</a>
+                            <a href="/user/downloads" class="btn btn-outline btn-block">Download History</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>

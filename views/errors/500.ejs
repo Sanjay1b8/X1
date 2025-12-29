@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Error | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+
+        <main>
+            <div class="error-container">
+                <div class="error-content">
+                    <h1 class="error-code">500</h1>
+                    <h2>Server Error</h2>
+                    <p>Something went wrong on our end. Please try again later.</p>
+                    <a href="/" class="btn btn-primary">Go Home</a>
+
+                    <% if (typeof error !=='undefined' && error.stack) { %>
+                        <details class="error-details">
+                            <summary>Error Details (Development Only)</summary>
+                            <pre><%= error.stack %></pre>
+                        </details>
+                        <% } %>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>

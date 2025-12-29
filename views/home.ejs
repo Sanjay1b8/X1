@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | <%= siteName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main>
+            <div class="container">
+                <section class="hero">
+                    <h1>Premium Assets for Your Projects</h1>
+                    <p>Browse and download high-quality game assets</p>
+                </section>
+
+                <section class="filters">
+                    <div class="category-tabs">
+                        <a href="/?category=all" class="tab <%= selectedCategory === 'all' ? 'active' : '' %>">All</a>
+                        <% categories.forEach(cat=> { %>
+                            <a href="/?category=<%= cat.slug %>"
+                                class="tab <%= selectedCategory === cat.slug ? 'active' : '' %>">
+                                <%= cat.name %>
+                            </a>
+                            <% }) %>
+                    </div>
+
+                    <div class="type-filter">
+                        <a href="?category=<%= selectedCategory %>&type=all"
+                            class="filter <%= selectedType === 'all' ? 'active' : '' %>">All</a>
+                        <a href="?category=<%= selectedCategory %>&type=free"
+                            class="filter <%= selectedType === 'free' ? 'active' : '' %>">Free</a>
+                        <a href="?category=<%= selectedCategory %>&type=paid"
+                            class="filter <%= selectedType === 'paid' ? 'active' : '' %>">Paid</a>
+                    </div>
+                </section>
+
+                <section class="assets-grid">
+                    <% if (assets.length===0) { %>
+                        <div class="empty-state">
+                            <p>No assets found. Try a different filter.</p>
+                        </div>
+                        <% } else { %>
+                            <% assets.forEach(asset=> { %>
+                                <%- include('partials/assetCard', { asset }) %>
+                                    <% }) %>
+                                        <% } %>
+                </section>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>
